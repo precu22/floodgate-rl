@@ -118,10 +118,11 @@ To rerun, save the three downloads as `data/river.txt`, `data/sea.csv` and
 - One gate and one pump.
 - The shield relies on a noisy forecast, so it is not a safety guarantee.
 - Cost combines flood damage and operating cost, with weights I chose.
+- Forecast errors are independent from hour to hour.
 
 ## Next steps
-Test on a real storm (observed river flow, sea level and rain), tune the rule per
-scenario, train across many designs, add multiple gates, and try constrained RL.
+Test on more real storms, tune the rule per scenario, train across many designs,
+add multiple gates, and try constrained RL.
 
 ## Run
 ```
@@ -130,4 +131,5 @@ python -m pytest -q
 python run_all.py
 python evaluate.py
 python design_sweep.py
+python real_storm.py
 ```
