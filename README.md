@@ -76,9 +76,44 @@ re-tuned for every design and scenario; PPO was **not** retrained.
 This suggests a policy trained on one design does not always transfer to another.
 The sweep ignores construction costs.
 
+## Real storm test: Hurricane Harvey (2017)
+The controllers trained on synthetic storms were run, without retraining, on
+observed Harvey conditions (72 hours from 26 Aug 2017, 23:00 UTC).
+
+| Controller                   | Cost | Flood damage | Flood hours |
+|------------------------------|-----:|-------------:|------------:|
+| Simple rule                  | 46.7 |         45.0 |        50.0 |
+| Tuned forecast rule          | 50.7 |         48.9 |        54.5 |
+| DQN                          | 55.7 |         53.9 |        51.7 |
+| PPO                          | 49.0 |         47.5 |        49.0 |
+| PPO + shield                 | 48.4 |         46.5 |        49.0 |
+| Perfect forecast (reference) | 45.8 |         44.3 |        49.0 |
+
+PPO and shielded PPO had lower cost than the tuned rule (about 3% and 5%), but
+**the simple rule did better than every learned controller.** This is one storm,
+averaged over 50 sets of simulated forecast errors, so it does not rank the
+methods in general.
+
+![Harvey](results/harvey.png)
+
+**Data:** river flow from USGS gauge 08073700 (Buffalo Bayou at Piney Point),
+sea level from NOAA station 8770613 (Morgans Point), and rain from the Open-Meteo
+historical archive.
+
+**Caveats:** river flow was scaled from a peak of 375 to 45 m³/s to fit the small
+simulated basin, and was affected by upstream reservoir releases. Rain is a
+weather-model reconstruction, not a gauge. Forecasts are simulated. This does not
+reproduce Houston's actual flooding.
+
+To rerun, save the three downloads as `data/river.txt`, `data/sea.csv` and
+`data/rain.csv`, then run `python real_storm.py`:
+- https://waterservices.usgs.gov/nwis/iv/?format=rdb&sites=08073700&parameterCd=00060&startDT=2017-08-24T00:00Z&endDT=2017-08-31T00:00Z
+- https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20170824&end_date=20170831&station=8770613&product=hourly_height&datum=MSL&units=metric&time_zone=gmt&format=csv&application=web_services
+- https://archive-api.open-meteo.com/v1/archive?latitude=29.76&longitude=-95.41&start_date=2017-08-24&end_date=2017-08-31&hourly=precipitation&timezone=GMT&format=csv
+
 ## Limitations
 - Idealized single-basin hydraulics, not calibrated to any real site.
-- Synthetic storms only. Forecast errors are independent from hour to hour.
+- Training uses synthetic storms only; one real storm is tested.
 - Current gauge readings are noise-free.
 - One gate and one pump.
 - The shield relies on a noisy forecast, so it is not a safety guarantee.

@@ -1,0 +1,7 @@
+controller,cost,flood_damage,flood_hours,peak_level,backflow_m3
+simple_rule,46.689,45.019,50.0,1.283,10410
+forecast_rule,50.653,48.916,54.52,1.289,1092
+dqn,55.724,53.87,51.65,1.319,238985
+ppo,48.964,47.471,49.0,1.303,12047
+ppo_shield,48.356,46.509,49.0,1.29,1503
+perfect_forecast_dp,45.818,44.328,49.0,1.283,32486
